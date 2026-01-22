@@ -18,8 +18,8 @@ export const authorize = (...allowedRoles: string[]) => {
       return next(
         new AppError(
           `Access denied. Required role(s): ${rolesString}. Your role: ${(req as any).user.role}`,
-          403
-        )
+          403,
+        ),
       );
     }
 
@@ -33,12 +33,12 @@ export const authorize = (...allowedRoles: string[]) => {
 export const requireAdmin = authorize(USER_ROLES.ADMIN);
 export const requireAdminOrManager = authorize(
   USER_ROLES.ADMIN,
-  USER_ROLES.MANAGER
+  USER_ROLES.MANAGER,
 );
 export const requireStaffOrAbove = authorize(
   USER_ROLES.ADMIN,
   USER_ROLES.MANAGER,
-  USER_ROLES.STAFF
+  USER_ROLES.STAFF,
 );
 
 /**
@@ -61,8 +61,8 @@ export const requireOwnership = (paramName: string = "id") => {
       return next(
         new AppError(
           "Access denied. You can only access your own resources.",
-          403
-        )
+          403,
+        ),
       );
     }
 
@@ -76,7 +76,7 @@ export const requireOwnership = (paramName: string = "id") => {
 export const preventSelfModification = (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) => {
   if (!(req as any).user) {
     return next(new AppError("Authentication required.", 401));
@@ -91,8 +91,8 @@ export const preventSelfModification = (
     return next(
       new AppError(
         `Cannot ${action}. Please contact another administrator.`,
-        403
-      )
+        403,
+      ),
     );
   }
 
